@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-041514-4DC1-FiveTermNestedRecurrenceForTwoFifthsCeilingSequence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do there exist integer shifts $s_1,\\ldots,s_5$, positive integer lags $a_{ij}$ for $1\\le i\\le 5$ and $j\\in\\{1,2\\}$, an integer constant $\\nu$, and a finite list of positive integer initial values $R(1),\\ldots,R(c)$ with $c\\ge 1$ such that the recurrence\n$$\nR(n)=\\sum_{i=1}^{5}R\\!\\bigl(n-s_i-R(n-a_{i1})-R(n-a_{i2})\\bigr)+\\nu .\n$$\ngenerates $B(n)=\\left\\lceil \\frac{2n}{5}\\right\\rceil$ as its unique solution on the positive integers?",
+          "title": "Can a five-term nested recurrence generate the ceiling sequence of slope two fifths?",
+          "value": "Decide whether the specified slope can be generated in the five-term case left unresolved by the authors' search. The question requires legal recursive generation on positive indices."
+        },
+        "zh": {
+          "statement": "是否存在整数移位 $s_1,\\ldots,s_5$、正整数滞后 $a_{ij}$（$1\\le i\\le 5$，$j\\in\\{1,2\\}$）、整数常数 $\\nu$，以及由 $c\\ge 1$ 个正整数组成的初值 $R(1),\\ldots,R(c)$，使递推\n$$\nR(n)=\\sum_{i=1}^{5}R\\!\\bigl(n-s_i-R(n-a_{i1})-R(n-a_{i2})\\bigr)+\\nu .\n$$\n在正整数上生成唯一解 $B(n)=\\left\\lceil \\frac{2n}{5}\\right\\rceil$？",
+          "title": "斜率为五分之二的上取整序列能否由五项嵌套递推生成",
+          "value": "判定作者的搜索未能解决的五项个案，明确给定斜率的序列能否在正整数下标上由合法的递推步骤生成。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Abraham Isgur",
+          "Vitaly Kuznetsov",
+          "Stephen M. Tanny"
+        ],
+        "locator": "Section Two, the example on page six. Section Three, Table Three Point One and footnote four on page eight.",
+        "path": "README.md",
+        "prior_credit": "Abraham Isgur, Vitaly Kuznetsov, and Stephen M. Tanny identified this parameter case on page six and reported the partial search in footnote four on page eight of their 2012 preprint.",
+        "revision": "291237d34af318402c2bd9986345030430792384",
+        "sha256": "e617c860fb12f7e637e7e2c1c7146e133f2b3b581cdc1fe9807715b2611661b3"
+      },
+      "state": "preparing",
+      "target_digest": "7d9910af135878a9d10db74bacae68bc49454b0115d7aa8c9c451e23348959ec"
+    }
+  }
 }
