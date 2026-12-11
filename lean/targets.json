@@ -24,6 +24,30 @@
           "value": "判定作者的搜索未能解决的五项个案，明确给定斜率的序列能否在正整数下标上由合法的递推步骤生成。"
         }
       },
+      "review": {
+        "boundary_cases": "Indices one through the seed count are assigned initially. At the next index, and at each later index, both levels of lookup must lie strictly between zero and the current index. A zero-length initial segment would fail the first inner lookup with positive lags.",
+        "correspondence": {
+          "conclusion": "The registered proposition asks for a single admissible tuple whose unique sequence on the positive integers is the given ceiling sequence. The affirmative existence direction is the proposition to decide.",
+          "correspondence": "Finite types model the five outer terms, two inner lags and each seed position. Adding one to the finite seed index recovers the source numbering. The candidate satisfies the legal recurrence and every other sequence satisfying the same conditions agrees with it on positive indices.",
+          "definitions": "Equation One Point One gives the nested outer sum and the inner sum over lags. For this shape each inner sum has two terms and the fixed function takes the integer ceiling after rational multiplication by two fifths.",
+          "hypotheses": "The lags and the finite list of seed values are strictly positive integers. The shifts and constant are arbitrary integers. After the initial segment, all inner and outer lookups must be positive and strictly earlier.",
+          "reviewer": "site-review-BwTgpr_27uSMFDXl53P6ci1qpEaKRRXlm5qgICDl-So",
+          "scope": "This is the independently identified five-term case. The three-term shape at the same slope has an outcome in Table Three Point One. The two numbered conjectures concern different assertions.",
+          "source_statement": "Section Two, page six, asks whether the shifts, lags and additive constant can generate the ceiling sequence of slope two fifths with the stated parameters. Section Three, page eight, footnote four records the unfinished search for the shape with five outer terms and two inner lags per term."
+        },
+        "dependencies": "The source correspondence uses Equation One Point One, the generation distinction in Section Two, Theorem Two Point Four and the example on page six, and Table Three Point One with footnote four. The frozen target imports Mathlib and uses finite sums and rational ceiling.",
+        "domains": "The sequence and intermediate arithmetic are integer-valued. The input to ceiling is rational. Only positive indices are observed and seed count is a positive natural number.",
+        "evidence": {
+          "audit_sha256": "74aa520559848d81e3879d0d26e7e42f172723ed3b90020e0fa2c4206fab4053",
+          "owner_pull_request": 1,
+          "proposal_sha256": "66463b8814ebd623c5ece0f7b02ba6c21fadb234a999ecdda41e14889a01b5ff"
+        },
+        "nonvacuity": "The existential assertion requires the specified ceiling sequence to realize the fixed seeds and every legal recurrence step. The universal uniqueness clause is thus supported by a candidate that follows the recurrence.",
+        "preparer": "site-publication-291237d34af318402c2bd9986345030430792384",
+        "reviewer": "site-review-BwTgpr_27uSMFDXl53P6ci1qpEaKRRXlm5qgICDl-So",
+        "source_sha256": "e617c860fb12f7e637e7e2c1c7146e133f2b3b581cdc1fe9807715b2611661b3",
+        "target_digest": "7d9910af135878a9d10db74bacae68bc49454b0115d7aa8c9c451e23348959ec"
+      },
       "source": {
         "authors": [
           "Abraham Isgur",
@@ -36,7 +60,7 @@
         "revision": "291237d34af318402c2bd9986345030430792384",
         "sha256": "e617c860fb12f7e637e7e2c1c7146e133f2b3b581cdc1fe9807715b2611661b3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7d9910af135878a9d10db74bacae68bc49454b0115d7aa8c9c451e23348959ec"
     }
   }
