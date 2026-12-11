@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The five indices and the two indices in each pair are exhaustive. The origin places no distinctness requirement on the two lags.",
+      "clause": "parameters-and-shape",
+      "conclusion": "The existential asserts that some admissible parameter choice works for the specified sequence with that fixed shape.",
+      "definitions": "Fin 5 indexes the five outer terms and one Fin 2 lag pair sits under each outer index. The natural length determines the type of the seed vector.",
+      "dependencies": "The shape is fixed by the example on page six. The signed parameter conventions below Equation One Point One on page one apply.",
+      "hypotheses": "The shifts and the additive constant are signed integers. The body separately requires a positive length and strictly positive lags and seeds.",
+      "nonvacuity": "The parameter types allow concrete choices. The separate generation requirement still has to be met by the same choices.",
+      "quantifiers": "One existential choice binds the five shifts, ten lags, additive constant, seed length and seed vector before any universal recurrence condition.",
+      "scope_and_credit": "Abraham Isgur, Vitaly Kuznetsov and Stephen M. Tanny single out these parameters on page six and identify this same case in footnote four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero lag reads the current term. A zero length with any positive lag would require a nonpositive inner index at the first step, so explicitly using positive length preserves the admissible choices.",
+      "clause": "strict-positivity",
+      "conclusion": "The witness must include a nonempty positive seed list and ten positive lags.",
+      "definitions": "The strict inequalities constrain the natural seed length and the integer lags and seed values.",
+      "dependencies": "This clause uses the paper parameter conventions and the first-step consequences of the positive earlier-index bounds.",
+      "hypotheses": "Positive lags and positive initial values come from the text following Equation One Point One. Offsets and the additive constant remain arbitrary integers.",
+      "nonvacuity": "Positive lags and positive ceiling seeds may be specified for any positive length, and the actual recursion imposes further conditions.",
+      "quantifiers": "The length has a single strict positivity test. Every lag in all five pairs and every seed in the vector undergo its own strict positivity test.",
+      "scope_and_credit": "Page one supplies admissibility for the five-term shape identified by Isgur, Kuznetsov and Tanny on page six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value at one is one and the value at five is exactly two. Integer extension provides a total function and imposes no additional sequence requirement on nonpositive indices.",
+      "clause": "ceiling-definition",
+      "conclusion": "The required output at a positive index is the least integer at least two fifths of the index.",
+      "definitions": "The rational coercion is applied to the integer index before multiplying by two and dividing by five. Ceiling returns an integer.",
+      "dependencies": "The encoding uses Mathlib rational arithmetic and the integer ceiling operation. The slope is printed on page six and in footnote four.",
+      "hypotheses": "The proposition tests the given rational slope and compares solutions on positive indices.",
+      "nonvacuity": "This ceiling is defined at every positive index and specifies a positive candidate for every initial value.",
+      "quantifiers": "The function is fixed before the existential witnesses and gives the same prescribed ceiling value at every positive index.",
+      "scope_and_credit": "The original authors specify the slope two fifths in their page-six example and in the partial search note on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first seed is at one and the last is at the seed length. The first recursive step is at the next index.",
+      "clause": "seed-agreement",
+      "conclusion": "The ceiling sequence agrees with the prescribed values at exactly all indices from one through the seed length.",
+      "definitions": "The value of a finite index runs from zero to one less than the length. Adding one converts it to the paper sequence index.",
+      "dependencies": "Equation One Point One is accompanied by prescribed initial values. Theorem Two Point Four explicitly uses initial values from the ceiling.",
+      "hypotheses": "The seed vector is fixed by the existential witnesses and the follows predicate is required for the ceiling sequence itself.",
+      "nonvacuity": "The prescribed values can be chosen as the positive ceiling values at these indices, leaving legal recurrence as a separate conjunct.",
+      "quantifiers": "For each candidate in the follows predicate, every index in Fin c is universally quantified and matched to its prescribed seed.",
+      "scope_and_credit": "The authors use initial values from the target ceiling sequence when discussing actual generation on page six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both bounds are strict. A lookup at one or immediately before the current index is legal and a lookup at zero or the current index is excluded.",
+      "clause": "legal-indices",
+      "conclusion": "All arguments used in evaluating the recurrence have already been assigned at positive indices.",
+      "definitions": "Strict integer bounds between zero and the current index encode exactly the set of positive earlier indices. The outer argument is computed from the same candidate sequence as the step.",
+      "dependencies": "The opening distinction on page two and the explicit inequalities in the proof of Theorem Two Point Four give the interpretation of legal recursive calculation.",
+      "hypotheses": "The inner lags are positive and the outer arguments still require a separate lower and upper bound at every recursive step.",
+      "nonvacuity": "Requiring steps at every index greater than a finite length is a substantive tail condition. The range is populated at every such index because the length is positive.",
+      "quantifiers": "For every integer index greater than the length the target checks all ten inner arguments and every one of the five computed outer arguments.",
+      "scope_and_credit": "The positive earlier-index constraints express the authors’ generation requirement for this case, as explained on pages two and six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity begins immediately after the seeds and uses integer subtraction for the shifts and inner values before the argument bounds are imposed.",
+      "clause": "recurrence-identity",
+      "conclusion": "The sequence value at the current step equals the five outer values added together with the one integer constant.",
+      "definitions": "The inner finite sum subtracts the two recursively read values from the current index minus the shift. The outer sum adds the constant once after summing the five returned values.",
+      "dependencies": "The right-hand side expands Equation One Point One with the five-term parameters printed in the example on page six.",
+      "hypotheses": "The equality is required for each index greater than the seed length alongside the inner and outer legality conditions.",
+      "nonvacuity": "The formula includes all five terms and the shared offset for every step. The separate bounds and seed clause require the equality to give actual recursive values.",
+      "quantifiers": "The equality is under the universal step quantifier and sums all five outer contributions. Each outer contribution uses the sum over the two members of its lag pair.",
+      "scope_and_credit": "This is the recurrence of Isgur, Kuznetsov and Tanny with exactly the arities left partially searched in footnote four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is required at every positive index including the seeds. Any sequence on the positive integers can be extended arbitrarily elsewhere because all lookups in follows are positive.",
+      "clause": "existence-and-uniqueness",
+      "conclusion": "The positive-index sequence is generated and unique. Earlier-index agreement determines the inner values, then the outer indices, then the next value.",
+      "definitions": "The follows predicate bundles seed values, legal earlier lookups and the recurrence equation after the seeds for one fixed parameter tuple.",
+      "dependencies": "The definition of generation is given on page two and the legality and uniqueness mechanism is explicit in the proof of Theorem Two Point Four.",
+      "hypotheses": "An admissible witness must make the ceiling sequence itself satisfy follows and the comparison uses that same tuple for each competing sequence.",
+      "nonvacuity": "The follows ceilingSequence conjunct supplies an actual solution whenever the existential proposition holds, so uniqueness cannot be satisfied by an empty class of solutions.",
+      "quantifiers": "The ceiling first satisfies the fixed seed and recurrence conditions. Then every integer-valued sequence satisfying those conditions must agree with it at every positive index.",
+      "scope_and_credit": "Page six and footnote four support the exact existence question. Table Three Point One reports the other shape at the same slope, and Conjecture Three Point Three concerns all reduced slopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "66463b8814ebd623c5ece0f7b02ba6c21fadb234a999ecdda41e14889a01b5ff",
+  "repository": "lean4human/L4H-20261211-041514-4DC1-FiveTermNestedRecurrenceForTwoFifthsCeilingSequence",
+  "reviewer_operation": "site-review-BwTgpr_27uSMFDXl53P6ci1qpEaKRRXlm5qgICDl-So",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Pages one and two supply the nested recurrence conventions and the distinction between formal satisfaction and generation. The proof of Theorem Two Point Four on page six spells out both strict earlier-index bounds and uses ceiling values as seeds. The example on that page names the five-term shape, and footnote four on page eight records its partial search. The anchors account for the fixed slope, arities, existential parameters, positivity, seed agreement, legal indices, recurrence equality, generation and positive-index uniqueness. The table addresses the other shape of the same slope. The separate numbered conjectures have separate conclusions.",
+  "source_digest": "e617c860fb12f7e637e7e2c1c7146e133f2b3b581cdc1fe9807715b2611661b3",
+  "target_id": "proposition"
+}
